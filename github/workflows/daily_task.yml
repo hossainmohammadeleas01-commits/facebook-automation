@@ -1,0 +1,28 @@
+name: Daily Automation Task
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # এটি UTC সকাল ৩টায় রান করবে (বাংলাদেশ সময় সকাল ৯টা)
+  workflow_dispatch: # আপনি চাইলে ম্যানুয়ালিও রান করতে পারবেন
+
+jobs:
+  run-automation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v3
+        with:
+          python-version: "3.10"
+          
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          
+      - name: Run Automation
+        env:
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_ACCESS_TOKEN: ${{ secrets.FACEBOOK_ACCESS_TOKEN }}
+        run: |
+          python main.py
